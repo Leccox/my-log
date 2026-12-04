@@ -14,7 +14,7 @@ export const SITE = {
   author: {
     name: 'Allen',
     // 자기소개 (About 페이지, 검색엔진·AI가 '누가 쓴 글인지' 파악하는 데 쓰임)
-    bio: '생각과 일상, 그리고 만들어가는 이야기를 기록합니다.',
+    bio: 'Writing down my thoughts, my days, and the stories I am building.',
     // 있는 것만 채우세요. 비워두면 표시되지 않습니다.
     links: {
       instagram: '',
