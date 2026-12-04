@@ -25,7 +25,7 @@ collections:
     extension: md
     format: frontmatter
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
-    summary: '{{date | date("YYYY.MM.DD")}} · {{title}}'
+    summary: '{{title}}'
     sortable_fields: [date, title]
     view_filters:
       - label: 임시저장
