@@ -16,6 +16,6 @@ summary: ${p.data.description}
 
 ${(p.body ?? '').trim()}
 `);
-  const body = `# ${SITE.title} — 전체 글\n\n> ${SITE.description}\n\n${parts.join('\n\n')}`;
+  const body = `# ${SITE.title} — All posts\n\n> ${SITE.description}\n\n${parts.join('\n\n')}`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

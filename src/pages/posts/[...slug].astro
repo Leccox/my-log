@@ -62,8 +62,8 @@ const jsonLd = [
     <header class="post-head">
       <div class="meta">
         <time datetime={isoDate(d.date)}>{fmtDate(d.date)}</time>
-        {d.updated && <span>수정 <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></span>}
-        <span>{minutes}분 읽기</span>
+        {d.updated && <span>updated <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></span>}
+        <span>{minutes} min read</span>
       </div>
       <h1>{d.title}</h1>
       <p class="summary"><strong>TL;DR</strong>{d.description}</p>
@@ -82,9 +82,9 @@ const jsonLd = [
         <div class="avatar" aria-hidden="true"></div>
         <div><strong>{SITE.author.name}</strong><br />{SITE.author.bio}</div>
       </div>
-      <nav class="pager" aria-label="이전·다음 글">
-        {older && <a href={postUrl(older)}><small>← 이전 글</small>{older.data.title}</a>}
-        {newer && <a class="next" href={postUrl(newer)}><small>다음 글 →</small>{newer.data.title}</a>}
+      <nav class="pager" aria-label="Previous and next posts">
+        {older && <a href={postUrl(older)}><small>← older</small>{older.data.title}</a>}
+        {newer && <a class="next" href={postUrl(newer)}><small>newer →</small>{newer.data.title}</a>}
       </nav>
     </footer>
   </article>

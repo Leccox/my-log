@@ -10,7 +10,7 @@ Disallow: /admin/
 User-agent: Yeti
 Allow: /
 
-# AI 검색·답변 엔진 (GEO)
+# AI search and answer engines
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot

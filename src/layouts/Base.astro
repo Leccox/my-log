@@ -26,11 +26,11 @@ const nav = [
     <Seo {...props} />
   </head>
   <body>
-    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap row">
         <a href="/" class="brand"><span class="prompt">~/</span>{SITE.title}<span class="cursor" aria-hidden="true">_</span></a>
-        <nav aria-label="주 메뉴">
+        <nav aria-label="Main menu">
           {nav.map((n) => (
             <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}

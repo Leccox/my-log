@@ -8,9 +8,9 @@ for (const p of posts) {
   byYear.set(y, [...(byYear.get(y) ?? []), p]);
 }
 ---
-{posts.length === 0 && <p class="empty">// 아직 기록이 없어요.</p>}
+{posts.length === 0 && <p class="empty">// No entries yet.</p>}
 {[...byYear.entries()].map(([year, list]) => (
-  <section aria-label={`${year}년 글`}>
+  <section aria-label={`Posts from ${year}`}>
     <h2 class="year">{year}</h2>
     <ol class="log">
       {list.map((p) => (

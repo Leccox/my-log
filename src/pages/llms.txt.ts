@@ -10,15 +10,15 @@ export async function GET({ site }: APIContext) {
 
 > ${SITE.description}
 
-작성자: ${SITE.author.name} — ${SITE.author.bio}
-언어: 한국어
+Author: ${SITE.author.name} — ${SITE.author.bio}
+Language: English
 
-## 페이지
-- [About](${abs('/about/')}): 작성자 소개
-- [전체 글 본문](${abs('/llms-full.txt')}): 모든 글의 원문 마크다운
+## Pages
+- [About](${abs('/about/')}): About the author
+- [Full text of all posts](${abs('/llms-full.txt')}): Every post in original markdown
 - [RSS](${abs('/rss.xml')})
 
-## 글
+## Posts
 ${posts.map((p) => `- [${p.data.title}](${abs(postUrl(p))}) (${fmtDate(p.data.date)}): ${p.data.description}`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

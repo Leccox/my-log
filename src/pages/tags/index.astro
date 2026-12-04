@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { getAllTags } from '../../lib/posts';
 const tags = await getAllTags();
 ---
-<Base title="태그" description="주제별로 모아 보는 기록">
-  <section class="hero"><h1>tags</h1><p>주제별로 모아 보기</p></section>
-  {tags.length === 0 ? <p class="empty">// 아직 태그가 없어요.</p> : (
+<Base title="Tags" description="Entries grouped by topic">
+  <section class="hero"><h1>tags</h1><p>entries by topic</p></section>
+  {tags.length === 0 ? <p class="empty">// No tags yet.</p> : (
     <ul class="cloud">
       {tags.map((t) => <li><a href={`/tags/${t.slug}/`}>#{t.name}</a><span>{t.count}</span></li>)}
     </ul>

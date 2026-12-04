@@ -5,11 +5,11 @@ export const SITE = {
   // 블로그 이름 (검색 결과·브라우저 탭·공유 카드에 표시)
   title: 'my.log',
   // 한 줄 소개 (검색 결과 설명문으로 쓰임. 80자 안팎 권장)
-  description: '하루의 생각과 만들어가는 이야기를 기록하는 개인 로그.',
+  description: 'A personal log of my days, my thoughts, and the stories I am building.',
   // 배포 후 실제 주소로 바꿔 주세요 (끝에 / 없이). 환경변수 SITE_URL이 있으면 그것을 우선 사용
   url: (import.meta.env.SITE_URL as string | undefined) ?? 'https://example.com',
-  lang: 'ko',
-  locale: 'ko_KR',
+  lang: 'en',
+  locale: 'en_US',
 
   author: {
     name: 'Allen',

@@ -50,7 +50,7 @@ const graph = [
 <meta name="author" content={SITE.author.name} />
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 
-<!-- Open Graph (카카오톡·페이스북·링크드인 공유 카드) -->
+<!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE.title} />
 <meta property="og:title" content={title ?? SITE.title} />
@@ -63,20 +63,20 @@ const graph = [
 {type === 'article' && <meta property="article:author" content={SITE.author.name} />}
 {tags.map((t) => <meta property="article:tag" content={t} />)}
 
-<!-- X(트위터) -->
+<!-- X / Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title ?? SITE.title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
-<!-- 검색엔진 소유 확인 -->
+<!-- Search engine verification -->
 {SITE.verification.google && <meta name="google-site-verification" content={SITE.verification.google} />}
 {SITE.verification.naver && <meta name="naver-site-verification" content={SITE.verification.naver} />}
 
-<!-- 피드·AI용 요약 -->
+<!-- Feeds and AI summaries -->
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
-<!-- 구조화 데이터 (Google 리치결과 · AI 검색 인용용) -->
+<!-- Structured data -->
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />

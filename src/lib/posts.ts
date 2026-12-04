@@ -12,15 +12,15 @@ export function postUrl(post: Post) {
 }
 
 export function readingMinutes(body = '') {
-  // 한국어 기준 분당 약 500자
-  const chars = body.replace(/\s+/g, '').length;
-  return Math.max(1, Math.round(chars / 500));
+  // 영어 기준 분당 약 220단어
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
 }
 
 export function fmtDate(d: Date) {
-  return d.toLocaleDateString('ko-KR', {
-    year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul',
-  }).replace(/\.\s?/g, '.').replace(/\.$/, '');
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Seoul',
+  });
 }
 
 export function isoDate(d: Date) {
