@@ -1,0 +1,34 @@
+// ─────────────────────────────────────────────
+//  블로그 기본 정보 — 이 파일만 고치면 사이트 전체에 반영됩니다.
+// ─────────────────────────────────────────────
+export const SITE = {
+  // 블로그 이름 (검색 결과·브라우저 탭·공유 카드에 표시)
+  title: 'my.log',
+  // 한 줄 소개 (검색 결과 설명문으로 쓰임. 80자 안팎 권장)
+  description: '하루의 생각과 만들어가는 이야기를 기록하는 개인 로그.',
+  // 배포 후 실제 주소로 바꿔 주세요 (끝에 / 없이). 환경변수 SITE_URL이 있으면 그것을 우선 사용
+  url: (import.meta.env.SITE_URL as string | undefined) ?? 'https://example.com',
+  lang: 'ko',
+  locale: 'ko_KR',
+
+  author: {
+    name: 'Allen',
+    // 자기소개 (About 페이지, 검색엔진·AI가 '누가 쓴 글인지' 파악하는 데 쓰임)
+    bio: '생각과 일상, 그리고 만들어가는 이야기를 기록합니다.',
+    // 있는 것만 채우세요. 비워두면 표시되지 않습니다.
+    links: {
+      instagram: '',
+      x: '',
+      linkedin: '',
+      email: '',
+    },
+  },
+
+  // 검색엔진 소유 확인 코드 (Search Console / 네이버 서치어드바이저에서 발급)
+  verification: {
+    google: '',
+    naver: '',
+  },
+
+  postsPerPage: 20,
+};

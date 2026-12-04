@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, postUrl } from '../lib/posts';
+import { SITE } from '../site.config';
+
+const posts = await getPosts();
+const site = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE.title,
+  description: SITE.description,
+  url: site.href,
+  inLanguage: SITE.lang,
+  blogPost: posts.slice(0, 20).map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    description: p.data.description,
+    datePublished: p.data.date.toISOString(),
+    url: new URL(postUrl(p), site).href,
+  })),
+};
+---
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <h1>{SITE.description}</h1>
+    <p>by {SITE.author.name} · <a href="/about/">about</a></p>
+  </section>
+  <PostList posts={posts} />
+</Base>

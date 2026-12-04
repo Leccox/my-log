@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────
+#  웹 글쓰기 화면 설정 (Sveltia CMS)
+#  ▶ 아래 repo 한 줄만 본인 GitHub 저장소로 바꾸세요.  예) gildong/my-blog
+# ─────────────────────────────────────────────
+backend:
+  name: github
+  repo: Leccox/my-log
+  branch: main
+  commit_messages:
+    create: '새 글: {{slug}}'
+    update: '수정: {{slug}}'
+    delete: '삭제: {{slug}}'
+    uploadMedia: '이미지 업로드: {{path}}'
+
+locale: ko
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 기록
+    label_singular: 기록
+    folder: src/content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date | date("YYYY.MM.DD")}} · {{title}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - label: 임시저장
+        field: draft
+        pattern: true
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - label: 요약 (검색결과·공유카드·AI 요약에 쓰여요. 1~2문장)
+        name: description
+        widget: text
+      - { label: 날짜, name: date, widget: datetime, format: 'YYYY-MM-DDTHH:mm:ssZ' }
+      - { label: 수정한 날짜, name: updated, widget: datetime, required: false, format: 'YYYY-MM-DDTHH:mm:ssZ' }
+      - { label: 태그, name: tags, widget: list, required: false, default: [] }
+      - { label: 카테고리 (나중에 사용), name: category, widget: string, required: false }
+      - { label: 대표 이미지, name: cover, widget: image, required: false }
+      - { label: 대표 이미지 설명 (검색엔진용 대체텍스트), name: coverAlt, widget: string, required: false }
+      - { label: 임시저장 (체크하면 공개 안 됨), name: draft, widget: boolean, default: false }
+      - { label: 본문, name: body, widget: markdown }

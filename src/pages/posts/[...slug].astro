@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, postUrl, fmtDate, isoDate, readingMinutes, tagSlug, type Post } from '../../lib/posts';
+import { SITE } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const site = Astro.site!;
+const url = new URL(postUrl(post), site).href;
+const minutes = readingMinutes(post.body);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    inLanguage: SITE.lang,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    image: new URL(d.cover ?? '/og-default.png', site).href,
+    keywords: d.tags.join(', '),
+    ...(d.category ? { articleSection: d.category } : {}),
+    wordCount: (post.body ?? '').replace(/\s+/g, '').length,
+    author: { '@type': 'Person', name: SITE.author.name, url: new URL('/about/', site).href },
+    publisher: { '@type': 'Person', name: SITE.author.name },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.title, item: site.href },
+      { '@type': 'ListItem', position: 2, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base
+  title={d.title}
+  description={d.description}
+  type="article"
+  image={d.cover}
+  published={d.date}
+  modified={d.updated ?? d.date}
+  tags={d.tags}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="post-head">
+      <div class="meta">
+        <time datetime={isoDate(d.date)}>{fmtDate(d.date)}</time>
+        {d.updated && <span>수정 <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></span>}
+        <span>{minutes}분 읽기</span>
+      </div>
+      <h1>{d.title}</h1>
+      <p class="summary"><strong>TL;DR</strong>{d.description}</p>
+      {d.cover && <img class="cover" src={d.cover} alt={d.coverAlt ?? d.title} loading="eager" />}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-foot">
+      {d.tags.length > 0 && (
+        <ul class="tags">{d.tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
+      )}
+      <div class="author-box" style="margin-top:24px">
+        <div class="avatar" aria-hidden="true"></div>
+        <div><strong>{SITE.author.name}</strong><br />{SITE.author.bio}</div>
+      </div>
+      <nav class="pager" aria-label="이전·다음 글">
+        {older && <a href={postUrl(older)}><small>← 이전 글</small>{older.data.title}</a>}
+        {newer && <a class="next" href={postUrl(newer)}><small>다음 글 →</small>{newer.data.title}</a>}
+      </nav>
+    </footer>
+  </article>
+</Base>

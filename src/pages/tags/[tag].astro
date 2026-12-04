@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getAllTags, getPosts, tagSlug, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const [tags, posts] = await Promise.all([getAllTags(), getPosts()]);
+  return tags.map((t) => ({
+    params: { tag: t.slug },
+    props: { name: t.name, posts: posts.filter((p) => p.data.tags.some((x) => tagSlug(x) === t.slug)) },
+  }));
+}
+interface Props { name: string; posts: Post[] }
+const { name, posts } = Astro.props;
+---
+<Base title={`#${name}`} description={`'${name}'에 관한 기록 ${posts.length}개`}>
+  <section class="hero"><h1>#{name}</h1><p>{posts.length}개의 기록 · <a href="/tags/">전체 태그</a></p></section>
+  <PostList posts={posts} />
+</Base>
