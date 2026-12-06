@@ -28,6 +28,7 @@ export const SITE = {
   verification: {
     google: '',
     naver: '',
+    bing: 'D2CCC802D7F3B80C736A0A8EA488CF4B',
   },
 
   postsPerPage: 20,
