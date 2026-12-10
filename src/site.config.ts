@@ -7,7 +7,7 @@ export const SITE = {
   // 한 줄 소개 (검색 결과 설명문으로 쓰임. 80자 안팎 권장)
   description: 'A personal log of my days, my thoughts, and the stories I am building.',
   // 배포 후 실제 주소로 바꿔 주세요 (끝에 / 없이). 환경변수 SITE_URL이 있으면 그것을 우선 사용
-  url: (import.meta.env.SITE_URL as string | undefined) ?? 'https://example.com',
+  url: (import.meta.env.SITE_URL as string | undefined) ?? 'https://getmylog.com',
   lang: 'en',
   locale: 'en_US',
 
