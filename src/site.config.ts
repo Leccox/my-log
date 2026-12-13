@@ -33,3 +33,13 @@ export const SITE = {
 
   postsPerPage: 20,
 };
+
+// getmylog 플랫폼 정보 (메인 페이지 getmylog.com)
+export const PLATFORM = {
+  name: 'getmylog',
+  tagline: 'Write it like a diary. Receive it like a letter.',
+  description: 'Leave a short log at the end of each day. Most stay private. The ones you choose reach the people you pick, in their own language.',
+};
+
+// 이 블로그(작가 Allen)의 주소 경로
+export const AUTHOR_BASE = '/allen';

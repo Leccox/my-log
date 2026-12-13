@@ -7,9 +7,9 @@ type SeoProps = import('../components/Seo.astro').Props;
 const props = Astro.props as SeoProps;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/', label: 'log' },
-  { href: '/tags/', label: 'tags' },
-  { href: '/about/', label: 'about' },
+  { href: '/allen/', label: 'log' },
+  { href: '/allen/tags/', label: 'tags' },
+  { href: '/allen/about/', label: 'about' },
 ];
 ---
 <!doctype html>
@@ -29,10 +29,10 @@ const nav = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap row">
-        <a href="/" class="brand"><span class="prompt">~/</span>{SITE.title}<span class="cursor" aria-hidden="true">_</span></a>
+        <a href="/allen/" class="brand"><span class="prompt">~/</span>{SITE.title}<span class="cursor" aria-hidden="true">_</span></a>
         <nav aria-label="Main menu">
           {nav.map((n) => (
-            <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={(n.href === '/allen/' ? path === '/allen/' || (path.startsWith('/allen/') && !path.startsWith('/allen/tags/') && !path.startsWith('/allen/about/')) : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
       </div>
@@ -42,8 +42,8 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="wrap row">
-        <span>© {new Date().getFullYear()} {SITE.author.name}</span>
-        <span class="links"><a href="/rss.xml">rss</a><a href="/sitemap-index.xml">sitemap</a></span>
+        <span>© {new Date().getFullYear()} {SITE.author.name} · on <a href="/">getmylog</a></span>
+        <span class="links"><a href="/allen/rss.xml">rss</a><a href="/sitemap-index.xml">sitemap</a></span>
       </div>
     </footer>
   </body>

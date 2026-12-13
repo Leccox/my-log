@@ -14,9 +14,9 @@ Author: ${SITE.author.name} — ${SITE.author.bio}
 Language: English
 
 ## Pages
-- [About](${abs('/about/')}): About the author
+- [About](${abs('/allen/about/')}): About the author
 - [Full text of all posts](${abs('/llms-full.txt')}): Every post in original markdown
-- [RSS](${abs('/rss.xml')})
+- [RSS](${abs('/allen/rss.xml')})
 
 ## Posts
 ${posts.map((p) => `- [${p.data.title}](${abs(postUrl(p))}) (${fmtDate(p.data.date)}): ${p.data.description}`).join('\n')}

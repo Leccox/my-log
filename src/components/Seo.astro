@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../site.config';
+import { SITE, PLATFORM } from '../site.config';
 
 export interface Props {
   title?: string;
@@ -11,16 +11,18 @@ export interface Props {
   tags?: string[];
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  fullTitle?: string;
+  siteName?: string;
 }
 
 const {
   title, description = SITE.description, image = '/og-default.png',
-  type = 'website', published, modified, tags = [], noindex = false, jsonLd,
+  type = 'website', published, modified, tags = [], noindex = false, jsonLd, fullTitle: fullTitleProp, siteName = SITE.title,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(Astro.url.pathname, site).href;
-const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.description}`;
+const fullTitle = fullTitleProp ?? (title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.description}`);
 const imageUrl = new URL(image, site).href;
 
 const sameAs = Object.values(SITE.author.links).filter((v) => v && !v.includes('@'));
@@ -28,19 +30,19 @@ const person = {
   '@type': 'Person',
   name: SITE.author.name,
   description: SITE.author.bio,
-  url: new URL('/about/', site).href,
+  url: new URL('/allen/about/', site).href,
   ...(sameAs.length ? { sameAs } : {}),
 };
 const graph = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SITE.title,
-    description: SITE.description,
+    name: PLATFORM.name,
+    description: PLATFORM.description,
     url: site.href,
     inLanguage: SITE.lang,
-    author: person,
   },
+  { '@context': 'https://schema.org', ...person },
   ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
 ];
 ---
@@ -52,8 +54,8 @@ const graph = [
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={SITE.title} />
-<meta property="og:title" content={title ?? SITE.title} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={fullTitleProp ?? title ?? SITE.title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
@@ -65,7 +67,7 @@ const graph = [
 
 <!-- X / Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title ?? SITE.title} />
+<meta name="twitter:title" content={fullTitleProp ?? title ?? SITE.title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
@@ -75,7 +77,7 @@ const graph = [
 {SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
 
 <!-- Feeds and AI summaries -->
-<link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE.title} href="/allen/rss.xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 

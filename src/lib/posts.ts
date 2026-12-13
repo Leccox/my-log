@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { AUTHOR_BASE } from '../site.config';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -8,7 +9,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export function postUrl(post: Post) {
-  return `/posts/${post.id}/`;
+  return `${AUTHOR_BASE}/${post.id}/`;
 }
 
 export function readingMinutes(body = '') {

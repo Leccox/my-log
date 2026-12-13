@@ -1,12 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
 const site = Astro.site!;
 const links = Object.entries(SITE.author.links).filter(([, v]) => v);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  url: new URL('/about/', site).href,
+  url: new URL('/allen/about/', site).href,
   mainEntity: {
     '@type': 'Person',
     name: SITE.author.name,

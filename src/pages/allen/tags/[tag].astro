@@ -1,7 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
-import { getAllTags, getPosts, tagSlug, type Post } from '../../lib/posts';
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getAllTags, getPosts, tagSlug, type Post } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const [tags, posts] = await Promise.all([getAllTags(), getPosts()]);
@@ -14,6 +14,6 @@ interface Props { name: string; posts: Post[] }
 const { name, posts } = Astro.props;
 ---
 <Base title={`#${name}`} description={`${posts.length} ${posts.length === 1 ? 'entry' : 'entries'} tagged '${name}'`}>
-  <section class="hero"><h1>#{name}</h1><p>{posts.length} {posts.length === 1 ? 'entry' : 'entries'} · <a href="/tags/">all tags</a></p></section>
+  <section class="hero"><h1>#{name}</h1><p>{posts.length} {posts.length === 1 ? 'entry' : 'entries'} · <a href="/allen/tags/">all tags</a></p></section>
   <PostList posts={posts} />
 </Base>

@@ -35,7 +35,7 @@ const jsonLd = [
     keywords: d.tags.join(', '),
     ...(d.category ? { articleSection: d.category } : {}),
     wordCount: (post.body ?? '').replace(/\s+/g, '').length,
-    author: { '@type': 'Person', name: SITE.author.name, url: new URL('/about/', site).href },
+    author: { '@type': 'Person', name: SITE.author.name, url: new URL('/allen/about/', site).href },
     publisher: { '@type': 'Person', name: SITE.author.name },
   },
   {
@@ -76,7 +76,7 @@ const jsonLd = [
 
     <footer class="post-foot">
       {d.tags.length > 0 && (
-        <ul class="tags">{d.tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
+        <ul class="tags">{d.tags.map((t) => <li><a href={`/allen/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
       )}
       <div class="author-box" style="margin-top:24px">
         <div class="avatar" aria-hidden="true"></div>

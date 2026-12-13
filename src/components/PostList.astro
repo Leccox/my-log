@@ -20,7 +20,7 @@ for (const p of posts) {
             <a class="title" href={postUrl(p)}>{p.data.title}</a>
             <p>{p.data.description}</p>
             {p.data.tags.length > 0 && (
-              <ul class="tags">{p.data.tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
+              <ul class="tags">{p.data.tags.map((t) => <li><a href={`/allen/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
             )}
           </article>
         </li>
