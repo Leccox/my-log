@@ -1,0 +1,74 @@
+---
+import Platform from '../layouts/Platform.astro';
+import { PLATFORM, AUTHOR_BASE } from '../site.config';
+
+const site = Astro.site!;
+const allenUrl = new URL(`${AUTHOR_BASE}/`, site).href;
+
+// 질문과 답. 화면과 구조화 데이터(FAQPage)가 같은 내용을 쓴다.
+const faqs = [
+  {
+    q: 'What is getmylog?',
+    a: `getmylog is a service for short daily logs. You write a few lines at the end of each day. Most logs stay private. The ones you choose go to the people you pick, and they read them in their own language. The idea in one line: ${PLATFORM.tagline}`,
+  },
+  {
+    q: 'Who is getmylog for?',
+    a: 'People who live apart from the ones they love: family abroad, partners across time zones, parents and grandparents who speak a different language. It is also for anyone who wants to keep a daily log without the pressure of a public blog.',
+  },
+  {
+    q: 'How is getmylog different from Substack or a newsletter?',
+    a: 'Newsletters are built for long posts sent to a growing list of readers, and unread issues pile up in the inbox. getmylog is built for short logs from one person to the few people who care. There are no unread counts, at most one log per writer per day, and no public follower numbers.',
+  },
+  {
+    q: 'How is getmylog different from a journaling app like Day One?',
+    a: 'A journaling app keeps everything to yourself. getmylog is private by default too, but any log you choose can reach the people you pick, translated into their language. Logs can later be collected into a book.',
+  },
+  {
+    q: 'Can I write in one language and have someone read it in another?',
+    a: `Yes, that is the core of getmylog. Allen's log is an example: he writes in Korean and his logs are published in English at ${allenUrl}.`,
+  },
+  {
+    q: 'Does getmylog collect personal information?',
+    a: 'getmylog is designed to know as little about you as possible. The plan is no email to sign up, no contact lists, and no tracking cookies. Readers do not need an account, and private logs are meant to be encrypted so that even getmylog cannot read them.',
+  },
+  {
+    q: 'Can I use getmylog now?',
+    a: `Not yet. getmylog is preparing an invite-only beta. You can already read a live example at ${allenUrl}.`,
+  },
+  {
+    q: 'How much does getmylog cost?',
+    a: 'The beta will be free. Pricing for later has not been decided.',
+  },
+  {
+    q: 'Who makes getmylog?',
+    a: `getmylog is made by Allen, who writes his own daily log on it at ${allenUrl}.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: new URL('/faq/', site).href,
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+// 답 안의 주소를 링크로 바꿔 보여준다
+const linkify = (text: string) =>
+  text.split(allenUrl).flatMap((part, i, arr) => (i < arr.length - 1 ? [part, allenUrl] : [part]));
+---
+<Platform fullTitle="FAQ — getmylog" description="What getmylog is, who it is for, how it differs from newsletters and journaling apps, and how it treats your privacy." jsonLd={jsonLd}>
+  <section class="l-wrap l-faq">
+    <p class="l-kicker">// questions</p>
+    <h1>Frequently asked questions</h1>
+    {faqs.map((f) => (
+      <>
+        <h2>{f.q}</h2>
+        <p>{linkify(f.a).map((part) => (part === allenUrl ? <a href={`${AUTHOR_BASE}/`}>{allenUrl}</a> : part))}</p>
+      </>
+    ))}
+  </section>
+</Platform>
